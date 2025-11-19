@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!-- TELEGRAM == https://t.me/cpalandingpages1 -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Angry Birds Space – New Green Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Poppins:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --new-green: #4CAF50;
+            --space-purple: #6A35FF;
+            --space-blue: #4DA0E6;
+            --space-dark: #0D0B1A;
+            --space-yellow: #FFD700;
+            --light-text: #fff;
+            --dark-text: #2c3e50;
+            --card-bg: rgba(15, 10, 30, 0.7);
+            --warning-orange: #FF6B35;
+        }
+        * { margin:0; padding:0; box-sizing:border-box;}
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--space-dark);
+            color: var(--light-text);
+            position: relative;
+            overflow: hidden;
+        }
+        .bg-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background-image: linear-gradient(rgba(10,8,20,0.7), rgba(10,8,20,0.9)), url('https://iili.io/KmY6VVV.md.jpg');
+            background-size: cover;
+            background-position: center;
+            transform: scale(1.1);
+        }
+
+        .intro-container {
+            position: fixed; top:0; left:0; width:100%; height:100%;
+            z-index: 10000; background: #000;
+            perspective: 1000px;
+            animation: hideIntro 1s ease-in-out 7s forwards;
+            overflow: hidden;
+        }
+        .intro-image {
+            position:absolute; top:50%; left:50%;
+            width: clamp(250px, 45vw, 450px);
+            border-radius:15px;
+            opacity:0;
+            transform: translate(-50%, -50%) scale(0.5) rotateZ(-20deg);
+            animation: dramaticZoom 2s ease-out forwards;
+        }
+        .intro-image:nth-child(3) { animation-delay:0.5s;}
+        .intro-image:nth-child(4) { animation-delay:2.5s;}
+        .intro-image:nth-child(5) { animation-delay:4.5s;}
+
+        #intro-particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            background: var(--space-yellow);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleExplode 0.8s ease-out forwards;
+            box-shadow: 0 0 8px var(--space-yellow), 0 0 12px var(--space-yellow);
+        }
+
+        .stars-container {
+            position: absolute; top:0; left:0; width:100%; height:100%; pointer-events: none;
+        }
+        .star {
+            position: absolute; background:#fff; border-radius:50%;
+            box-shadow:0 0 8px #fff, 0 0 12px #fff, 0 0 16px var(--space-yellow);
+            animation: fallingStar linear infinite;
+        }
+
+        @keyframes dramaticZoom {
+            0% { transform: translate(-50%, -50%) scale(0.5) rotateZ(-20deg); opacity: 0; }
+            50%, 80% { transform: translate(-50%, -50%) scale(1.1) rotateZ(5deg); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(2) rotateZ(10deg); opacity: 0; }
+        }
+        @keyframes particleExplode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: var(--transform-end); opacity: 0; }
+        }
+        @keyframes fallingStar {
+            0% { transform: translateY(-10vh) translateX(var(--star-x)); opacity: 1; }
+            100% { transform: translateY(110vh) translateX(calc(var(--star-x) + var(--star-drift))); opacity: 0; }
+        }
+        @keyframes hideIntro {
+            from { opacity: 1; pointer-events: all; }
+            to { opacity: 0; pointer-events: none; }
+        }
+
+        .main-header {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; background: rgba(8, 6, 18, 0.6);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo { display: flex; align-items: center; gap: 15px; text-decoration: none; }
+        .logo img { height: 45px; border-radius: 8px; }
+        .logo-text { font-family: 'Bangers', cursive; font-size: 1.8rem; color: var(--light-text); text-shadow: 2px 2px 5px rgba(0,0,0,0.5); }
+        .header-btn {
+            background: var(--new-green);
+            color: var(--light-text);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+            font-weight: bold;
+        }
+        .header-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6); }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 20px 20px;
+        }
+        .hero-section h1 {
+            font-family: 'Bangers', cursive;
+            font-size: clamp(4rem, 15vw, 9rem);
+            color: var(--new-green);
+            -webkit-text-stroke: 5px #000000;
+            text-stroke: 5px #000000;
+            paint-order: stroke fill;
+            text-shadow:
+                2px 2px 0 #000,
+                4px 4px 0 #000,
+                6px 6px 0 #000,
+                8px 8px 0 rgba(0,0,0,0.3),
+                0 0 12px var(--new-green),
+                0 0 22px rgba(76, 175, 80, 0.4);
+            line-height: 0.9;
+            margin: 0;
+            letter-spacing: -2px;
+            font-weight: 400;
+        }
+        .hero-section p {
+            font-size: clamp(1.1rem, 4vw, 1.5rem);
+            max-width: 800px;
+            margin: 20px 0 40px 0;
+            font-weight: 500;
+            text-shadow: 2px 2px 8px #000;
+        }
+        .hero-cta {
+            background: var(--new-green);
+            color: var(--light-text);
+            border: none;
+            border-radius: 50px;
+            padding: 22px 50px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 0 var(--new-green), 0 8px 20px rgba(76, 175, 80, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hero-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 var(--new-green), 0 12px 25px rgba(76, 175, 80, 0.6);
+        }
+        .urgency-text {
+            display: block;
+            margin-top: 15px;
+            font-weight: 500;
+            color: var(--space-yellow);
+            text-shadow: 1px 1px 4px #000;
+        }
+
+        .content-section {
+            padding: 80px 5%; max-width: 1200px; margin: 0 auto;
+            opacity: 0; transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .content-section.visible { opacity: 1; transform: translateY(0); }
+        .section-title {
+            font-family: 'Bangers', cursive; font-size: 3.5rem; text-align: center;
+            margin-bottom: 40px; color: var(--space-yellow);
+            text-shadow: 4px 4px 0px var(--space-dark);
+        }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .feature-card {
+            background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 30px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.15); text-align: center;
+        }
+        .feature-card img { height: 120px; margin-bottom: 20px; filter: drop-shadow(0 5px 15px rgba(0,0,0,0.4)); }
+        .feature-card h3 { font-family: 'Bangers', cursive; font-size: 2rem; color: var(--space-purple); margin-bottom: 10px; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .gallery-item {
+            border-radius: 15px; overflow: hidden; position: relative;
+            border: 2px solid rgba(255,255,255,0.2); box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        .gallery-item:hover { transform: scale(1.05); }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-item:nth-child(1) { grid-column: 1 / 3; }
+
+        .final-cta-panel {
+            background: var(--card-bg); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            padding: 40px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.15); text-align: center;
+        }
+        .final-cta-panel p { font-size: 1.1rem; max-width: 600px; margin: -20px auto 30px auto; }
+    </style>
+</head>
+<body>
+
+    <div class="intro-container" id="introContainer">
+        <div id="intro-particles"></div>
+        <div class="stars-container"></div>
+        <img src="https://iili.io/KmY6eRa.md.png" alt="Intro 1" class="intro-image">
+        <img src="https://iili.io/KmYtuet.md.png" alt="Intro 2" class="intro-image">
+        <img src="https://iili.io/KmYL6Qf.png" alt="Intro 3" class="intro-image">
+    </div>
+
+    <div class="bg-container"></div>
+
+    <header class="main-header">
+        <a href="#" class="logo">
+            <img src="https://iili.io/KmaHQoP.md.webp" alt="Angry Birds Space Logo">
+            <span class="logo-text">Angry Birds Space</span>
+        </a>
+        <button class="header-btn" onclick="_tx(); return false;">Download Now</button>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <h1>Angry Birds Space</h1>
+            <p>Blast into zero gravity! <strong>Download now</strong> and unlock exclusive space birds, anti-gravity levels, and cosmic power-ups!</p>
+            <button class="hero-cta" onclick="_tx(); return false;">Download Now</button>
+            <span class="urgency-text">
+                Warning: Limited Time: <span id="packs-left">52</span> downloads remaining!
+            </span>
+        </section>
+
+        <section class="content-section" id="features">
+            <h2 class="section-title">Cosmic Chaos!</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="https://iili.io/KmYbIDX.md.webp" alt="Zero-G Physics">
+                    <h3>Zero-G Physics</h3>
+                    <p>Master gravity wells! Birds curve around planets in mind-bending orbital trajectories.</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://iili.io/KmYb7ff.md.webp" alt="New Birds">
+                    <h3>New Space Birds</h3>
+                    <p>Unlock Ice Bird, Lazer Bird, and Space Eagle—each with cosmic powers!</p>
+                </div>
+                <div class="feature-card">
+                    <img src="https://iili.io/KmYbzNt.md.jpg" alt="Alien Pigs">
+                    <h3>Alien Pigs</h3>
+                    <p>Smash pigs in UFOs, space stations, and asteroid fortresses across 300+ levels!</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section" id="gallery">
+            <h2 class="section-title">Gameplay</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://iili.io/KmVxHBI.md.jpg" alt="Level 1"></div>
+                <div class="gallery-item"><img src="https://iili.io/KmVxzE7.md.jpg" alt="Level 2"></div>
+                <div class="gallery-item"><img src="https://iili.io/KmVxI49.md.jpg" alt="Level 3"></div>
+            </div>
+        </section>
+
+        <section class="content-section" id="final-cta">
+            <div class="final-cta-panel">
+                <h2 class="section-title">Launch Into Space!</h2>
+                <p>Download now and join millions of players in the ultimate space slingshot adventure!</p>
+                <button class="hero-cta" onclick="_tx(); return false;">Download Now</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="live-stats-popup">
+        <div class="icon">🚀</div>
+        <div>
+            <p class="font-bold text-white">Players Online: <span id="users-online">289</span></p>
+            <p class="text-sm text-gray-400" id="recent-activity">User 'SpaceSlingshot' just downloaded!</p>
+        </div>
+    </div>
+
+    <!-- Content Locker Script -->
+    <script type="text/javascript">
+        var FcuTr_TCC_CClanc = {"it": 4558136, "key": "171ba"};
+    </script>
+    <script src="https://d1y0yks1k8t5m5.cloudfront.net/891c3d9.js"></script>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const introContainer = document.getElementById('introContainer');
+        if (introContainer) {
+            const particleContainer = document.getElementById('intro-particles');
+            const starsContainer = document.querySelector('.stars-container');
+
+            if (starsContainer) {
+                const numberOfStars = 80;
+                for (let i = 0; i < numberOfStars; i++) {
+                    let star = document.createElement('div');
+                    star.className = 'star';
+                    let size = Math.random() * 3 + 1;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.setProperty('--star-x', `${Math.random() * 100}vw`);
+                    star.style.setProperty('--star-drift', `${(Math.random() - 0.5) * 30}vw`);
+                    star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                    star.style.animationDelay = `${Math.random() * 2}s`;
+                    starsContainer.appendChild(star);
+                }
+            }
+
+            setTimeout(() => {
+                introContainer.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }, 7000);
+        } else {
+            document.body.style.overflow = 'auto';
+        }
+
+        // Live stats animation
+        const packsLeftEl = document.getElementById('packs-left');
+        const usersOnlineEl = document.getElementById('users-online');
+        const recentActivityEl = document.getElementById('recent-activity');
+
+        if(packsLeftEl) {
+            let packs = 52;
+            setInterval(() => {
+                packs -= Math.floor(Math.random() * 3) + 1;
+                if (packs < 5) packs = 52;
+                packsLeftEl.textContent = packs;
+            }, 7000);
+        }
+
+        if(usersOnlineEl && recentActivityEl) {
+            let users = 289;
+            const fakeUsers = ["RedSlingshot", "SpacePigDestroyer", "CosmicBird99", "ZeroGMaster", "BirdTrooper", "GalaxyCrusher"];
+            setInterval(() => {
+                users += Math.floor(Math.random() * 11) - 5;
+                if(users < 260) users = 289;
+                if(users > 320) users = 289;
+                usersOnlineEl.textContent = users;
+
+                const randomUser = fakeUsers[Math.floor(Math.random() * fakeUsers.length)];
+                recentActivityEl.textContent = `User '${randomUser}' just downloaded!`;
+            }, 4500);
+        }
+
+        // Fade-in sections on scroll
+        const sections = document.querySelectorAll('.content-section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    });
+    </script>
+</body>
+<!-- TELEGRAM == https://t.me/cpalandingpages1 -->
+</html>
+
